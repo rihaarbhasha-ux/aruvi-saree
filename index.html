@@ -220,6 +220,95 @@ body.moving .fabric,body.moving .petals i,body.moving .movie img,body.moving .fl
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+/* Shopping tools reuse the original type, silk palette and buttons. */
+.infoName{font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;text-shadow:inherit}
+.infoName:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+#toast.show{pointer-events:auto}#toast{font-size:14px;max-width:96vw;padding:10px 17px;display:flex;align-items:center;gap:14px}
+.toastLink{font-weight:700;color:var(--gold);padding:5px 0}
+.flySilk{position:fixed;z-index:190;overflow:hidden;border-radius:50%;width:46px;height:46px;border:2px solid #f5cd8c;background:#fff6ec;pointer-events:none;box-shadow:0 4px 16px #46140535}
+.flySilk img{width:100%;height:100%;object-fit:cover;object-position:50% 17%}
+#panel.finder{width:min(480px,100vw);scrollbar-width:thin}
+#panel.finder .inner{padding-block:0}
+.findTop{background:#fff;padding:24px 0 16px;position:sticky;top:0;z-index:3;border-bottom:1px solid #3914131c}
+.findTop .dialogHead{margin-bottom:14px}
+.findTop input,#shareField{display:block;width:100%;border-radius:40px;border:1px solid #ccb9aa;padding:12px 16px;color:var(--ink);background:#fffaf6;font:16px DM}
+.findTop select{flex:1;min-width:0;font-weight:400;font-size:14px}
+.findTop .row{margin-top:10px}
+.resultCount,.recent b{display:block;font-weight:700;color:#6a4c40;font-size:14px;margin-top:16px}
+#results{padding-bottom:18px}.result{display:flex;align-items:center;border-bottom:1px solid #3914131c;padding:12px 0;gap:8px}
+.resultLink{display:flex;align-items:center;gap:14px;text-align:left;flex:1;min-width:0}
+.resultLink img,.recentItem{height:96px;width:68px;border-radius:12px;background:#fbf5ed;flex:none}
+.resultLink img,.recentItem img{object-fit:cover;object-position:center top}
+.resultLink>span{display:grid;gap:3px}.resultLink span span{font-size:14px;color:#715d55}
+.resultLink strong,.duo strong{color:var(--red)}.resultTools{display:grid;justify-items:end;gap:6px}
+.resultTools .circle{height:37px;min-height:37px;width:37px}
+.comparePick,.quiet{font-weight:700;font-size:14px;color:var(--red);padding:7px 2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.comparePick[aria-pressed=true]{text-decoration:none}
+.recent .row{margin-top:10px}.recentItem{overflow:hidden;height:70px;width:55px}.recentItem img{height:100%;width:100%}
+#tray{position:sticky;bottom:0;background:#fff;box-shadow:0 -8px 22px #4b0f0a0a;border-top:1px solid #ecd7bd;padding:12px 0 max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:15px;z-index:2}
+.mini{position:relative;width:45px;height:48px;background:#faf0e8;border-radius:10px}.mini img{height:100%;width:100%;object-fit:cover;object-position:center top;border-radius:10px}
+.mini svg{position:absolute;top:-4px;right:-7px;color:white;background:var(--red);border-radius:50%;padding:3px}
+#tray .pill{margin-left:auto}#tray span{font-size:14px}
+#panel.compare{width:min(660px,100%)}.compare .inner{padding-inline:4%}.compare .dialogHead{gap:10px}.compare h3{font-size:clamp(19px,5vw,28px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center}
+.duoPhoto{width:100%;padding:10px 3px;border-radius:20px;background:linear-gradient(#f7eee4,#fffaf4)}.duoPhoto img{width:100%;height:clamp(150px,40dvh,440px);filter:drop-shadow(4px 3px 3px #56121618)}
+.duo h4{font-size:clamp(16px,4.3vw,22px);line-height:1.15;letter-spacing:-.045em;min-height:2.3em;margin:14px 0 5px}
+.duo p{margin:7px 0;font-size:14px;border-bottom:1px solid #eee;padding-bottom:7px}
+.duo .row{justify-content:center;margin-top:12px;gap:5px}.duo .pill{background:var(--red);color:white;padding-inline:.8em}
+.duo .pill svg{display:none}.difference{background:#fbf5ed;padding:16px 8px;margin-top:15px;text-align:center;border-radius:14px}
+.detailBack{position:absolute;left:16px;top:16px;z-index:4}
+.detailBody{grid-template-rows:minmax(0,1fr)}
+.inspect{position:relative;display:block;width:100%;height:100%;min-height:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:linear-gradient(#fffaf5,#fbf3e8)}
+.inspect img{width:100%;height:100%;transition:transform .48s var(--glide)}.inspect.zoomed{cursor:zoom-out;touch-action:none}.zoomed img{transform:scale(2.35)}
+.zoomTag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;padding:6px 12px;background:white;color:var(--red);border-radius:32px;white-space:nowrap;box-shadow:0 3px 16px #2a0a1422}
+.detailCopy{min-width:0;max-height:100%;overflow-y:auto;padding:4px 2px;scrollbar-width:thin}
+.detailCopy h2{font-size:clamp(24px,3.4vw,47px)}
+.sizeLabel{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#sizeTip{font-size:14px;color:#624536;background:#fcf6ed;padding:12px;border-radius:12px;margin:4px 0}
+.detailCopy .sizes{gap:6px}.sizes .chip{width:44px;padding:8px 0}
+.utility{gap:22px;margin-top:8px}
+@media(max-width:740px),(orientation:portrait) and (max-width:1100px){
+ .inspect{flex:1 0 135px;height:auto}
+ .inspect img{position:absolute;inset:0}
+ .detailBody{overflow:auto;justify-content:flex-start;height:min(92dvh,860px);gap:10px;padding:14px 5%}
+ .detailCopy{flex:none;max-height:none;overflow:visible}
+ .detailCopy .sizes{margin:6px 0 12px}
+ .detailCopy h2{font-size:clamp(23px,6.7vw,34px)}
+ .detailCopy small{margin-bottom:2px}
+ .detailCopy h3{font-size:20px}.detailCopy p{margin-block:4px}
+ .utility{margin-top:3px}
+ #panel.detail{max-height:94dvh}
+}
+@media(max-width:380px){
+ .resultLink img{width:52px;height:82px}.resultLink{font-size:14px;gap:9px}.comparePick{font-size:13px}
+ .finder .inner{padding-inline:4%}.findTop select{padding-left:9px;font-size:13px}.duo{gap:7px}.duo .pill{font-size:13px;padding-inline:.65em}.duo .circle{width:33px;min-height:33px;height:33px}
+ .tools{gap:4px}.logo svg{width:71px}
+}
+
+
+/* The highlight and shadow move together along the advancing silk edge. */
+.incoming .fold{width:clamp(68px,15vw,270px);left:0;pointer-events:none;background:linear-gradient(90deg,#21051c88 0%,#47082e4a 8%,#fff4a954 23%,#ffdec425 33%,#42042842 48%,transparent 83%);mix-blend-mode:normal;animation:edgeShine .62s ease-in-out both}
+.incoming .fold.reverse{left:auto;right:0}
+@keyframes edgeShine{0%,100%{opacity:0}18%,68%{opacity:1}}
+.incoming .sheet .fabric{animation:unfurl .68s var(--glide)}
+@keyframes unfurl{from{transform:scale(1.04) skewX(-1deg)}to{transform:scale(1) skewX(0deg)}}
+.figure,.hanger,.arcCard,.panel,.movie{transition:transform var(--settle),opacity .3s ease}
+.figure img,.hanger img{backface-visibility:hidden}
+.view .arcCard.center .portrait:before{animation-duration:64s}
+.lamp.on .flame{animation:flick .65s ease-in-out infinite alternate}
+.lamp{transition:filter .4s,translate .4s}
+.lamp[aria-pressed=true]{translate:0 -3px}
+#panel[open]:not(.detail,.story){animation-duration:.32s}
+#panel.detail[open]{animation:openDetails .34s var(--glide)}
+@keyframes openDetails{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@media(max-width:740px),(orientation:portrait) and (max-width:1100px){
+ .incoming .fold{animation-duration:.49s}
+ .incoming .sheet .fabric{animation-duration:.54s}
+ .figure,.panel,.arcCard,.hanger,.movie{transition:transform var(--settle),opacity .28s ease}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
 /* Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -399,33 +488,34 @@ let bag=[],wish=[],hero=0,look=0,arch=3,muse=0,cur=0,rail=0,reel=0,bride=0,lit=n
 const actions={},panel=$('#panel'),items=(id)=>catalog[id],sum=a=>a.reduce((n,p)=>n+p.price,0);
 const heart=id=>btn('save/'+id,'Save '+items(id).name,icon('heart'),'circle fav',`data-id="${id}" aria-pressed="${wish.includes(String(id))}"`);
 const add=id=>btn('add/'+id,'Add '+items(id).name+' to bag','Add to bag '+icon('plus'),'pill');
-const info=p=>`<h3>${p.name}</h3><p><span>${p.desc}</span><strong>${money(p.price)}</strong></p><div class="row">${heart(p.id)}${add(p.id)}</div>`;
+const info=p=>`<h3>${btn('open/'+p.id,'View '+p.name,p.name,'infoName')}</h3><p><span>${p.desc}</span><strong>${money(p.price)}</strong></p><div class="row">${heart(p.id)}${add(p.id)}</div>`;
 const swatch=(i,action,on=false)=>btn(action+'/'+i,names[i],'','swatch',`style="--tint:${tints[i]}" aria-pressed="${on}"`);
 const chips=(arr,n,key)=>arr.map((t,i)=>btn(key+'/'+i,t,t,'chip'+(n===i?' selected':''),`aria-pressed="${i===n}"`)).join('');
-function notify(s){clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
+function notify(s){clearTimeout(toastTimer);$('#toast').textContent=s;if(s.includes('added')||s.includes('Added'))$('#toast').insertAdjacentHTML('beforeend',btn('cart','View bag','View bag','toastLink'));$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
 function sync(){
+ remember();
  $('#cartCount').textContent=bag.reduce((n,b)=>n+b.qty*b.units,0)||'';$('#wishCount').textContent=wish.length||'';
  $$('.fav').forEach(b=>b.setAttribute('aria-pressed',wish.includes(b.dataset.id)))
 }
 function put(p,units=1){
  const found=bag.find(b=>b.id===p.id);if(found)found.qty++;else bag.push({...p,qty:1,units});
- sync();if(panel.open)panel.close();notify(units>1?units+' pieces added · 10% off':'Added to bag')
+ sync();if(panel.open)panel.close();confirmBag(p);notify(units>1?units+' pieces added · 10% off':'Added to bag')
 }
 function bundle(ids,label){
- const list=ids.map(items);put({id:label+ids.join('-'),key:list[0].key,name:label,detail:list.map(p=>p.name).join(' · '),price:Math.round(sum(list)*.9)},list.length)
+ put(packageOf(ids,label),ids.length)
 }
 function modal(html,cls=''){
  panel.className=cls;panel.innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;
 }
 const closeBtn=btn('close','Close',icon('close'),'circle x');
 function drawer(type){
- const cart=type==='cart',list=cart?bag:wish.map(items);
- modal(`<div class="inner"><div class="dialogHead"><h3>${cart?'Shopping bag':'Wishlist'}</h3>${circle('close','Close','close')}</div>`+list.map((p,i)=>`<div class="cartRow">${img(p.key)}<div><b>${p.name}</b><p>${p.detail||''}</p>${money(p.price*(p.qty||1))}<div class="row">${cart?btn('qty/'+i+'/-1','Decrease quantity','−')+p.qty+btn('qty/'+i+'/1','Increase quantity','+'):add(p.id)}</div></div>${btn((cart?'remove/'+i:'save/'+p.id),'Remove '+p.name,icon('close'),'')}</div>`).join('')+
- (!list.length?`<p>Your ${cart?'bag':'wishlist'} is empty.</p>`:cart?`<div class="total"><b>Total</b><b>${money(bag.reduce((s,b)=>s+b.price*b.qty,0))}</b></div><p>This is a demo collection. No payments or orders are taken.</p>`:'')+`<a class="pill red" href="#collection">Browse sarees</a></div>`,type)
+ const cart=type==='cart',list=cart?bag:wish.map(items);const before=panel.open&&panel.className===type?panel.scrollTop:0;
+ modal(`<div class="inner"><div class="dialogHead"><h3>${cart?'Shopping bag':'Wishlist'}</h3>${circle('close','Close','close')}</div>`+list.map((p,i)=>`<div class="cartRow">${Object.hasOwn(catalog,p.id)?btn('open/'+p.id,'View '+p.name,img(p.key),'reopen'):img(p.key)}<div><b>${p.name}</b><p>${p.detail||''}</p>${money(p.price*(p.qty||1))}<div class="row">${cart?btn('qty/'+i+'/-1','Decrease quantity','−')+p.qty+btn('qty/'+i+'/1','Increase quantity','+'):add(p.id)}</div></div>${btn((cart?'remove/'+i:'save/'+p.id),'Remove '+p.name,icon('close'),'')}</div>`).join('')+
+ (!list.length?`<p>Your ${cart?'bag':'wishlist'} is empty.</p>`:cart?`<div class="total"><b>Total</b><b>${money(bag.reduce((s,b)=>s+b.price*b.qty,0))}</b></div><p>This is a demo collection. No payments or orders are taken.</p>`:'')+`<a class="pill red" href="#collection">Browse sarees</a></div>`,type);panel.scrollTop=before
 }
-Object.assign(actions,{close:()=>panel.close(),cart:()=>drawer('cart'),wish:()=>drawer('wish'),add:id=>put(items(id)),save:id=>{let n=wish.indexOf(id);if(n<0)wish.push(id);else wish.splice(n,1);sync();if(panel.open&&panel.className==='wish')drawer('wish');else if(!panel.open)notify(n<0?'Saved to wishlist':'Removed from wishlist')},remove:i=>{bag.splice(i,1);sync();drawer('cart')},qty:(i,d)=>{bag[i].qty+=+d;if(!bag[i].qty)bag.splice(i,1);sync();drawer('cart')}});
+Object.assign(actions,{close:()=>panel.close(),cart:()=>{$('#toast').classList.remove('show');drawer('cart')},wish:()=>drawer('wish'),add:id=>put(items(id)),save:id=>{let n=wish.indexOf(id);if(n<0)wish.push(id);else wish.splice(n,1);sync();if(n<0)pop($('#wishCount').parentElement);if(panel.open&&panel.className==='wish')drawer('wish');else if(!panel.open)notify(n<0?'Saved to wishlist':'Removed from wishlist')},remove:i=>{bag.splice(i,1);sync();drawer('cart')},qty:(i,d)=>{bag[i].qty+=+d;if(!bag[i].qty)bag.splice(i,1);sync();drawer('cart')}});
 panel.onclick=e=>{if(e.target===panel||e.target.closest('a'))panel.close()};panel.onclose=()=>cancelAnimationFrame(storyRAF);
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const [key,...args]=el.dataset.act.split('/');actions[key]?.(...args)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;lastButton=el.getBoundingClientRect();const [key,...args]=el.dataset.act.split('/');actions[key]?.(...args)});
 const gestures=new Set();
 const compact=matchMedia('(max-width:740px), (orientation:portrait) and (max-width:1100px)');
 function swipe(sel,move){
@@ -434,19 +524,25 @@ function swipe(sel,move){
  function follow(){
   raf=0;
   if(!start||!start.dragging||reduced)return;
-  const damp=sel==='.slideZone'?.12:sel==='#line'?.54:.83;
-  shift=cap*Math.tanh(dx*damp/cap);
+  const damp=sel==='.slideZone'?.20:sel==='#line'?.59:.92;
+  shift=cap*Math.tanh(dx*damp/cap);if(sel==='.slideZone')area.querySelector('.slide:last-child .fabric').style.translate=(shift*.24)+'px 0';
   target.style.translate=shift+'px 0';
  }
  area.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return;
   block=false;dx=shift=0;cap=Math.max(38,Math.min(innerWidth*.35,250));
   target=sel==='.slideZone'?area.querySelector('.slide:last-child .model'):area;
-  start={x:e.clientX,y:e.clientY,id:e.pointerId,t:e.timeStamp,dragging:false};
+  start={x:e.clientX,y:e.clientY,id:e.pointerId,t:e.timeStamp,at:e.timeStamp,px:e.clientX,v:0,dragging:false};
   gestures.add(host.id);
  },{passive:true});
  area.addEventListener('pointermove',e=>{
   if(!start||e.pointerId!==start.id)return;
+  const dt=e.timeStamp-start.at;
+  if(dt>=6){
+   const speed=(e.clientX-start.px)/dt;
+   start.v=dt>90?speed:.6*speed+.4*start.v;
+   start.at=e.timeStamp;start.px=e.clientX
+  }
   dx=e.clientX-start.x;const dy=e.clientY-start.y;
   if(!start.dragging){
    if(Math.abs(dy)>7&&Math.abs(dx)<Math.abs(dy)*1.15){end(e,true);return}
@@ -461,10 +557,12 @@ function swipe(sel,move){
   if(!start||e.pointerId!==start.id)return;
   const g=start;start=null;gestures.delete(host.id);cancelAnimationFrame(raf);raf=0;
   if(!g.dragging)return;
-  target.classList.remove('tracking');
+  if(sel==='.slideZone')area.querySelector('.slide:last-child .fabric').style.removeProperty('translate');target.classList.remove('tracking');
   target.style.removeProperty('translate');
   dx=e.clientX-g.x;
-  const limit=e.timeStamp-g.t<240?18:Math.min(58,innerWidth*.11);
+  const v=e.timeStamp-g.at>100?0:Math.abs(g.v);
+  const limit=v>.38||e.timeStamp-g.t<210?16:Math.min(52,innerWidth*.105);
+  if(!reduced)area.style.setProperty('--settle',Math.round(465-Math.min(1,v/1.4)*165)+'ms cubic-bezier(.2,.78,.22,1)');
   if(!cancelled&&Math.abs(dx)>=limit)move(dx>0?-1:1)
  }
  area.addEventListener('pointerup',e=>end(e));area.addEventListener('pointercancel',e=>end(e,true));
@@ -473,12 +571,26 @@ function swipe(sel,move){
  area.addEventListener('click',e=>{if(block&&e.detail){e.preventDefault();e.stopPropagation();block=false}},true);
 }
 const sections=$$('section'),links=sections.map(s=>`<a href="#${s.id}">${s.dataset.title}</a>`).join('');
-$('nav').innerHTML='<i id="marker"></i>'+links;$('.tools').innerHTML=btn('wish','Wishlist',icon('heart')+'<sup id="wishCount"></sup>')+btn('cart','Shopping bag',icon('bag')+'<sup id="cartCount"></sup>')+'<a class="pill red" href="#collection">Visit the Store</a>'+circle('menu','Open menu','menu');
+$('nav').innerHTML='<i id="marker"></i>'+links;$('.tools').innerHTML=btn('find','Find a saree','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>')+btn('wish','Wishlist',icon('heart')+'<sup id="wishCount"></sup>')+btn('cart','Shopping bag',icon('bag')+'<sup id="cartCount"></sup>')+'<a class="pill red" href="#collection">Visit the Store</a>'+circle('menu','Open menu','menu');
 actions.menu=()=>modal('<div class="inner"><div class="dialogHead"><h3>Aruvi</h3>'+circle('close','Close','close')+'</div>'+links.replaceAll('<a ','<a class="menuItem" ')+'</div>','menu');
 const nav=$$('nav a');let active=0,last=0;
 function mark(i){let a=nav[i];nav.forEach(b=>b.classList.toggle('current',a===b));Object.assign($('#marker').style,{width:a.offsetWidth+'px',transform:'translateX('+a.offsetLeft+'px)'})}
 nav.forEach((a,i)=>a.onmouseenter=()=>mark(i));$('nav').onmouseleave=()=>mark(active);document.fonts.ready.then(()=>mark(active));addEventListener('resize',()=>mark(active));
 const view=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('view',e.isIntersecting)));
+if(!reduced){
+ const welcome=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const section=entry.target;welcome.unobserve(section);
+   if(section.getBoundingClientRect().top<0)continue;
+   const title=section.querySelector('.head,.rackTitle,.lookTitle,.weaveTitle,.museTitle,.bridalTitle');
+   motion(title,[{opacity:.3,translate:'0 16px'},{opacity:1,translate:'0 0'}],470);
+   if(section.id==='moods')section.querySelectorAll('.door').forEach((door,i)=>motion(door,[{translate:'0 22px',opacity:.6},{translate:'0 0',opacity:1}],530,i*40));
+   if(section.id==='rack')section.querySelectorAll('.hanger:not([hidden]) img').forEach((silk,i)=>motion(silk,[{rotate:'5deg'},{rotate:'-3deg',offset:.4},{rotate:'1deg',offset:.72},{rotate:'0deg'}],1050,i*34));
+  }
+ },{threshold:.1});
+ sections.slice(1).forEach(s=>welcome.observe(s))
+}
 [...sections,$('footer')].forEach(s=>view.observe(s));
 let focusView;
 function observeCenter(){
@@ -530,10 +642,16 @@ function changeHero(i,auto=false){
   const old=zone.lastElementChild;
   if(old){old.classList.remove('incoming');old.querySelector('.fold')?.remove()}
   const slide=document.createElement('div');
-  slide.className='slide'+(old&&!reduced?' incoming':'');
+  slide.className='slide'+(old&&!reduced?' incoming':'');slide.style.setProperty('--from',direction*16+'px');
   slide.style.cssText='--tint:'+p.tint+';--blend:'+(next?'luminosity':'normal')+';--edge:'+(direction*100)+'%;--inverse:'+(-direction*100)+'%';
   slide.innerHTML='<div class="sheet"><div class="fabric"></div><div class="shade"></div><div class="letters" aria-hidden="true"><span>Silk<br>for the</span><span>woven<br>divine.</span></div>'+img(p.key,p.name,'class="model" fetchpriority="high"')+'</div>';
   zone.append(slide);
+  if(old&&!reduced){
+   const duration=compact.matches?515:655;
+   motion(slide.querySelector('.model'),[{translate:(direction*24)+'px 0',scale:'1.025'},{translate:'0 0',scale:'1'}],duration+125);
+   motion($('#silkInfo'),[{opacity:.55,translate:'0 6px'},{opacity:1,translate:'0 0'}],300);
+   motion(old.querySelector('.model'),[{translate:'0 0'},{translate:(-direction*23)+'px 0'}],duration);
+  }
   if(!old)return;
   if(reduced){old.remove();return}
   const fold=document.createElement('div');fold.className='fold '+(direction<0?'reverse':'');slide.append(fold);
@@ -574,6 +692,11 @@ function positions(sel,c,n,extra){
   }
   const prev=el.dataset.pos;
   if(prev===String(d)&&!el.hidden&&sel!=='.hanger')return;
+  if(sel==='.hanger'&&prev!==undefined&&!el.hidden&&a<3&&Math.abs(+prev-d)===1&&$('#rack').classList.contains('view')){
+   const dir=Math.sign(d-Number(prev));const fabric=el.firstElementChild;
+   fabric.getAnimations().forEach(a=>a.cancel());
+   motion(fabric,[{rotate:'0deg'},{rotate:dir*5+'deg',offset:.29},{rotate:-dir*2.5+'deg',offset:.62},{rotate:'0deg'}],680,0,'ease-in-out')
+  }
   const jumped=prev!==undefined&&Math.abs(d-Number(prev))>n/2;
   if(jumped&&n>2&&!el.hidden){
    el.classList.add('recycle');
@@ -588,7 +711,7 @@ $('#line').innerHTML=names.map((n,i)=>btn('look/'+i,n,img('m'+i),'figure')).join
 let pieces=[];function styleLook(i){
  look=mod(i,8);const p=products[look];positions('.figure',look,8,(d,a)=>({scale:[1,.76,.61,.52,.45][a],op:[1,.99,.62,.33,0][a]}));
  $('#styleStep').innerHTML=steps('outfit',`<span><b>${p.name}</b>${look+1} of 8</span>`);
- pieces=[p,...['Silk blouse','Temple choker','Gold jhumkas','Zari bangles','Temple waist belt'].map((name,j)=>{let id='a'+look+'-'+j;return catalog[id]={id,key:'p'+(j+1),name,price:[3900,8600,4900,3400,10400][j]}})];
+ pieces=lookPieces(look);
  $('#pieces').innerHTML=pieces.map((q,j)=>btn('add/'+q.id,'Add '+q.name,img('p'+j,'',j<2?'style="filter:hue-rotate('+[0,37,58,174,10,-72,86,66][look]+'deg)"':'')+'<b>'+q.name+'</b><span>'+money(q.price)+'</span>'+icon('plus'),'piece')).join('');
  $('#styleTotal').innerHTML=`<div><b>${money(sum(pieces)*.9)}</b> <del>${money(sum(pieces))}</del><span>Six pieces, 10% off</span></div>${btn('full','Add full look to bag','Add full look to bag','pill red')}${heart(look)}`;
  $$('.piece').forEach((el,j)=>{let timer;const zoom=()=>{$('#line').style.setProperty('--point',[66,24,16,10,42,37][j]+'%');$('#line').classList.add('zoom')};
@@ -618,7 +741,8 @@ function filterList(){
  $$('#price option').forEach((el,i)=>el.disabled=!exists(filterKind,c,i));
  filtered=products.filter(p=>matches(p,filterKind,c,b));if(filtered.length===42){const last=filtered.splice(38,1);filtered.push(...last)}cur=0;$('#count').textContent=filtered.length+' saree'+(filtered.length===1?'':'s');
  $('#arc').innerHTML=filtered.map((p,i)=>`<article class="arcCard" style="--tint:${p.tint}">${btn('open/'+p.id,p.name,img(p.key,'','loading="lazy" style="height:'+[150,130,178,156,140,170][Math.floor(p.id/8)]+'%;transform:scaleX('+(Math.floor(p.id/8)%2?-1:1)+')"'),'portrait')}${heart(p.id)}<div class="cardDesc">${btn('open/'+p.id,p.name,'<b>'+p.name+'</b>'+money(p.price),'')}${circle('add/'+p.id,'Add '+p.name,'plus')}</div></article>`).join('');
- $('#allStep').innerHTML=filtered.length>1?steps('saree'):'';moveArc(0)
+ $('#allStep').innerHTML=filtered.length>1?steps('saree'):'';moveArc(0);
+ if($('#collection').classList.contains('view'))arrive($('#arc'))
 }
 function moveArc(d){cur=mod(cur+ +d,filtered.length);positions('.arcCard',cur,filtered.length,()=>({}))}
 actions.filter=k=>{filterKind=+k;if(!products.some(p=>matches(p,filterKind,+$('#colour').value,+$('#price').value)))$('#colour').value=$('#price').value=0;filterList()};
@@ -637,12 +761,7 @@ function swing(d){rail=mod(rail+ +d,rackItems.length);positions('.hanger',rail,r
 compact.addEventListener?.('change',()=>{moveArc(0);swing(0)});
 actions.type=i=>{railType=+i;fillRail()};actions.hanger=swing;swipe('#rail',swing);fillRail();
 let openProduct,size;
-function detail(id){
- let p=openProduct=items(id);size=0;
- modal(`${closeBtn}<div class="detailBody">${img(p.key,p.name)}<div><small>${p.kind}</small><h2>${p.name}</h2><h3>${money(p.price)}</h3><p>${p.desc}</p><p>Blouse size</p><div class="row sizes">${chips([34,36,38,40,42],-1,'size')}</div><div class="row">${btn('sized','Add to bag','Select a size','pill red','disabled')}${heart(id)}</div></div></div>`,'detail')
-}
-actions.open=detail;actions.size=i=>{size=34+2*i;$('.sizes').innerHTML=chips([34,36,38,40,42],+i,'size');let b=$('[data-act="sized"]');b.disabled=false;b.textContent='Add to bag'};
-actions.sized=()=>{if(size)put({...openProduct,id:openProduct.id+'-'+size,detail:'Blouse size '+size})};
+
 const reelNames=['River at dawn','Golden hour','Flower market','Evening vows','Jasmine light'],reelIDs=[1,2,3,5,7];let paused=false;
 $('#films').innerHTML=reelNames.map((n,i)=>btn('story/'+i,'Play '+n,img('s'+i)+'<span class="circle">'+icon('play')+'</span><div><small>'+names[reelIDs[i]]+'</small>'+n+'</div>','movie')).join('');
 function moveReel(d){reel=mod(reel+ +d,5);positions('.movie',reel,5,(d,a)=>({scale:1-.085*a,light:1-.15*a}));$('#reelStep').innerHTML=steps('reel',circle('pause',paused?'Play reels':'Pause reels',paused?'play':'pause'))}
@@ -687,5 +806,163 @@ function weave(){
 actions.thread=i=>{if(selected.length<3&&!selected.includes(+i)){selected.push(+i);weave()}};actions.undo=i=>{selected=selected.slice(0,+i);weave()};actions.reset=()=>{selected=[];weave()};actions.trio=()=>bundle(selected,'Loom trio');weave();
 addEventListener('keydown',e=>{if(e.target.matches('select,input')||!['ArrowRight','ArrowLeft'].includes(e.key))return;const d=e.key==='ArrowLeft'?-1:1;if(panel.open){if(panel.matches('.story'))story(storyIndex+d);return}const fn=[actions.silk,d=>setMood(arch+d),actions.outfit,actions.portrait,moveArc,swing,actions.reel,d=>light(mod(bride+d,7))][active];if(fn){e.preventDefault();fn(d)}});
 
+
+
+// Shared catalog and on-device state. Never trust saved labels, amounts or markup.
+const storageKey='aruvi.shop.v2';
+let recently=[],pair=[],lastView='',returnScroll=0,findText='',sortMode='featured',budget='0',lastButton=null;
+const validKey=k=>typeof k==='string'&&Object.hasOwn(catalog,k);
+const validSilk=k=>validKey(k)&&/^[0-9]+$/.test(k);
+function lookPieces(i){
+ return [products[i],...['Silk blouse','Temple choker','Gold jhumkas','Zari bangles','Temple waist belt'].map((name,j)=>{
+   const id='a'+i+'-'+j;
+   return catalog[id]??={id,key:'p'+(j+1),name,price:[3900,8600,4900,3400,10400][j]};
+ })]
+}
+function packageOf(ids,label){
+ const list=ids.map(items);
+ return {id:label+ids.join('-'),ids:ids.map(String),key:list[0].key,name:label,detail:list.map(p=>p.name).join(' · '),price:Math.round(sum(list)*.9)}
+}
+function unpack(row){
+ const {id,qty,ids}=row||{};
+ if(!Number.isSafeInteger(qty)||qty<1||qty>999||typeof id!=='string')return;
+ let p;
+ if(validKey(id))p=items(id);
+ else if(Array.isArray(ids)&&ids.length===3&&ids.every(k=>validSilk(k)&&+k<8)&&new Set(ids).size===3)
+  p=packageOf(ids,'Loom trio');
+ else if(Array.isArray(ids)&&ids.length===6&&validSilk(ids[0])&&+ids[0]<8)
+  p=packageOf(lookPieces(+ids[0]).map(q=>q.id),names[+ids[0]]+' · Full look');
+ else {
+  const m=/^(\d+|r\d+)-(34|36|38|40|42)$/.exec(id);
+  if(m&&validKey(m[1]))p={...items(m[1]),id,detail:'Blouse size '+m[2]}
+ }
+ if(p&&String(p.id)===id)return {...p,qty,units:p.ids?.length||1}
+}
+function remember(){
+ try{localStorage.setItem(storageKey,JSON.stringify({bag:bag.map(p=>({id:String(p.id),ids:p.ids,qty:p.qty})),wish,recently,pair}))}catch{}
+}
+function restore(){
+ try{
+  const data=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  const ids=(a,fn,n)=>Array.isArray(a)?[...new Set(a.filter(fn))].slice(0,n):[];
+  wish=ids(data.wish,validKey,120);recently=ids(data.recently,validKey,6);pair=ids(data.pair,validKey,2);
+  if(Array.isArray(data.bag))bag=data.bag.map(unpack).filter(Boolean)
+ }catch{}
+ sync()
+}
+function motion(el,frames,duration=360,delay=0,ease='cubic-bezier(.18,.8,.22,1)'){
+ if(reduced||!el?.animate)return;
+ return el.animate(frames,{duration,easing:ease,delay,fill:'backwards'})
+}
+function pop(el){motion(el,[{scale:'1'},{scale:'1.19',offset:.36},{scale:'.97',offset:.78},{scale:'1'}],360)}
+function arrive(root){
+ motion(root,[{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0 0'}],290)
+}
+function confirmBag(p){
+ const target=$('header [data-act="cart"]'), rect=target.getBoundingClientRect();
+ if(!reduced&&lastButton&&rect.top>0){
+  const {x,y,width,height}=lastButton;
+  const a=x+width/2-rect.x-rect.width/2,b=y+height/2-rect.y-rect.height/2;
+  const dot=document.createElement('div');dot.className='flySilk';dot.style.left=(rect.x+rect.width/2-23)+'px';dot.style.top=(rect.y+rect.height/2-23)+'px';dot.innerHTML=img(p.key);document.body.append(dot);
+  const flight=motion(dot,[{transform:'translate('+a+'px,'+b+'px) scale(.55)',opacity:.1},{transform:'translate('+(a*.94)+'px,'+(b*.83-25)+'px) scale(1)',opacity:1,offset:.26},{transform:'translate(0,0) scale(.35)',opacity:.7}],490,0,'cubic-bezier(.38,.12,.42,1)');
+  if(flight)flight.onfinish=()=>{dot.remove();pop(target)};else dot.remove()
+ }else pop(target)
+}
+function openFrom(id){
+ lastView=panel.open?panel.className:'';
+ returnScroll=panel.scrollTop;
+ detail(id)
+}
+function goBack(){
+ const where=lastView;lastView='';
+ if(where==='finder')finder(false);
+ else if(where==='compare')comparison();
+ else if(where==='wish'||where==='cart')drawer(where);
+ else return panel.close();
+ panel.scrollTop=returnScroll
+}
+const head=(title,back='')=>`<div class="dialogHead">${back?btn(back,'Back',icon('prev'),'circle'):''}<h3>${title}</h3>${circle('close','Close','close')}</div>`;
+const choice=p=>btn('pair/'+p.id,'Compare '+p.name,pair.includes(String(p.id))?'Selected ✓':'Compare','comparePick',`aria-pressed="${pair.includes(String(p.id))}"`);
+const finderRow=p=>`<div class="result">${btn('open/'+p.id,'View '+p.name,img(p.key)+'<span><b>'+p.name+'</b><span>'+p.kind+' · '+p.colour+'</span><strong>'+money(p.price)+'</strong>','resultLink')}<div class="resultTools">${heart(p.id)}${choice(p)}</div></div>`;
+function drawChoices(){
+ const tray=$('#tray');if(!tray)return;
+ tray.hidden=!pair.length;
+ tray.innerHTML=pair.map(k=>btn('pair/'+k,'Remove '+items(k).name,img(items(k).key)+icon('close'),'mini')).join('')+(pair.length===2?btn('compare','Compare both sarees','Compare both','pill red'):'<span>Select one more saree</span>');
+ $$('.result .comparePick').forEach(b=>{
+  const yes=pair.includes(b.dataset.act.split('/')[1]);
+  b.setAttribute('aria-pressed',yes);b.textContent=yes?'Selected ✓':'Compare';b.disabled=!yes&&pair.length===2
+ })
+}
+function drawResults(){
+ const words=findText.trim().toLowerCase().split(/\s+/);
+ const list=products.filter(p=>(!+budget||p.price<=+budget)&&words.every(w=>(p.name+' '+p.kind+' '+p.desc+' '+p.colour).toLowerCase().includes(w)));
+ if(sortMode!=='featured')list.sort((a,b)=>(sortMode==='asc'?1:-1)*(a.price-b.price));
+ const history=recently.filter(validSilk).slice(0,4);
+ $('#results').innerHTML=(!findText&&!+budget&&history.length?'<div class="recent"><b>Recently viewed</b><div class="row">'+history.map(k=>btn('open/'+k,'Reopen '+items(k).name,img(items(k).key),'recentItem')).join('')+'</div>':'')+
+ '<div class="resultCount" aria-live="polite">'+list.length+' saree'+(list.length===1?'':'s')+'</div>'+
+ (list.length?list.map(finderRow).join(''):'<p>Try a different colour, name or budget.</p>'+btn('resetSearch','Clear search and filters','Clear filters','pill red'));
+ panel.scrollTop=0;drawChoices()
+}
+function finder(focus=true){
+ modal(`<div class="inner"><div class="findTop">${head('Find a saree')}<input id="query" type="search" enterkeyhint="search" autocomplete="off" placeholder="Name, colour or weave" aria-label="Search sarees"><div class="row"><select id="maxSpend" aria-label="Maximum price"><option value="0">Any budget</option>${[15000,20000,25000,30000,35000].map(n=>'<option value="'+n+'">Up to '+money(n)+'</option>').join('')}</select><select aria-label="Sort results" id="sortResults"><option value="featured">Featured</option><option value="asc">Lowest price</option><option value="desc">Highest price</option></select></div></div><div id="results"></div><div id="tray" hidden></div></div>`,'finder');
+ const input=$('#query');input.value=findText;$('#maxSpend').value=budget;$('#sortResults').value=sortMode;
+ input.oninput=()=>{findText=input.value;drawResults()};
+ $('#maxSpend').onchange=e=>{budget=e.target.value;drawResults()};
+ $('#sortResults').onchange=e=>{sortMode=e.target.value;drawResults()};
+ drawResults();if(focus)input.focus({preventScroll:true})
+}
+function comparison(){
+ if(pair.length!==2)return finder(false);
+ const options=pair.map(items),diff=Math.abs(options[0].price-options[1].price);
+ modal(`<div class="inner">${head('Compare sarees','findBack')}<div class="duo">${options.map(p=>`<div>${btn('open/'+p.id,'View '+p.name,img(p.key,p.name),'duoPhoto')}<h4>${p.name}</h4><strong>${money(p.price)}</strong><p>${p.kind}</p><p>${p.colour||p.desc}</p><div class="row">${add(p.id)}${heart(p.id)}</div>${btn('swap/'+p.id,'Change '+p.name,'Change','quiet')}</div>`).join('')}</div><p class="difference">${diff?(options[0].price<options[1].price?options[0]:options[1]).name+' costs '+money(diff)+' less.':'Both sarees cost the same.'}</p></div>`,'compare');
+ arrive($('.duo'))
+}
+Object.assign(actions,{
+ find:()=>finder(),findBack:()=>finder(false),compare:comparison,back:goBack,open:openFrom,
+ resetSearch:()=>{findText='';sortMode='featured';budget='0';finder()},
+ pair:id=>{if(pair.includes(id))pair=pair.filter(k=>k!==id);else if(pair.length<2)pair.push(id);remember();drawChoices();pop($('#tray .mini:last-of-type'))},
+ swap:id=>{pair=pair.filter(k=>k!==id);remember();findText='';budget='0';finder(false)},
+ compareWith:id=>{if(!pair.includes(id)){if(pair.length===2)pair.pop();pair.push(id)}remember();if(pair.length===2)comparison();else{findText='';budget='0';finder(false)}},
+ zoom:()=>{const box=$('.inspect'),on=box.classList.toggle('zoomed');box.setAttribute('aria-pressed',on);$('.zoomTag').textContent=on?'Zoom out':'Zoom in'},
+ guide:()=>{const box=$('#sizeTip');box.hidden=!box.hidden;$('[data-act="guide"]').setAttribute('aria-expanded',!box.hidden);if(!box.hidden)box.scrollIntoView({block:'nearest'})},
+ copy:async()=>{
+  const b=$('[data-act="copy"]'),url=new URL(location.href);
+  url.search='';url.hash='silk-'+openProduct.id;
+  const value=location.protocol.startsWith('http')?url.href:openProduct.name+' · '+openProduct.desc+' · '+money(openProduct.price);
+  try{await navigator.clipboard.writeText(value);b.textContent='Copied ✓';setTimeout(()=>b.textContent=location.protocol.startsWith('http')?'Copy link':'Copy details',2000)}
+  catch{const field=$('#shareField');field.hidden=false;field.value=value;field.focus();field.select()}
+ }
+});
+function detail(id){
+ const p=openProduct=items(id);if(!p)return;size=0;
+ recently=[String(id),...recently.filter(k=>k!==String(id))].slice(0,6);remember();
+ modal(`${lastView?btn('back','Back',icon('prev'),'circle detailBack'):''}${closeBtn}<div class="detailBody">
+ <button class="inspect" aria-label="Zoom in or out" aria-pressed="false" data-act="zoom">${img(p.key,p.name)}<span class="zoomTag">Zoom in</span></button>
+ <div class="detailCopy"><small>${p.kind}</small><h2>${p.name}</h2><h3>${money(p.price)}</h3><p>${p.desc}</p>
+ <div class="sizeLabel"><b>Blouse size</b>${btn('guide','How to measure','How to measure','quiet','aria-expanded="false"')}</div>
+ <div id="sizeTip" hidden>Measure around the fullest part of your bust in inches. Keep the tape level and comfortably snug. Use the nearest listed size as a starting point.</div>
+ <div class="row sizes">${chips([34,36,38,40,42],-1,'size')}</div><div class="row">${btn('sized','Add to bag','Select a size','pill red','disabled')}${heart(id)}</div>
+ <div class="row utility">${btn('compareWith/'+id,'Compare sarees','Compare','quiet')}${btn('copy','Copy product details',location.protocol.startsWith('http')?'Copy link':'Copy details','quiet')}</div>
+ <input id="shareField" readonly hidden aria-label="Copy this product link"></div></div>`,'detail');
+ const inspect=$('.inspect'),pic=inspect.querySelector('img');
+ function pan(e){
+  const rect=inspect.getBoundingClientRect();
+  pic.style.transformOrigin=((e.clientX-rect.left)/rect.width*100)+'% '+((e.clientY-rect.top)/rect.height*100)+'%';
+ }
+ inspect.onpointerdown=pan;inspect.onpointermove=e=>{if(inspect.classList.contains('zoomed'))pan(e)};
+ arrive($('.detailCopy'))
+}
+function handleProductLink(){
+ const id=location.hash.slice(6);
+ if(location.hash.startsWith('#silk-')&&validKey(id)){
+  lastView='';if(validSilk(id)&&+id<8)changeHero(+id);detail(id);
+  history.replaceState(null,'',location.pathname+location.search+'#home')
+ }
+}
+actions.size=i=>{size=34+2*i;$$('.sizes button').forEach((b,j)=>{b.classList.toggle('selected',j===+i);b.setAttribute('aria-pressed',j===+i)});const b=$('[data-act="sized"]');b.disabled=false;b.textContent='Add to bag'};
+actions.sized=()=>{if(size)put({...openProduct,id:openProduct.id+'-'+size,detail:'Blouse size '+size})};
+
+
+for(let i=0;i<8;i++)lookPieces(i);restore();handleProductLink();addEventListener("hashchange",handleProductLink);
 </script>
 </body></html>
