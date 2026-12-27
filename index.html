@@ -437,7 +437,71 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
- */</style>
+ *//* Keep browsing controls with the drapes, clear of the floating header. */
+#collection{padding-top:clamp(84px,10svh,114px);padding-bottom:clamp(12px,2.1svh,28px);min-height:642px}
+#collection .head h2{font-size:clamp(36px,min(4vw,7.2svh),86px)}
+#filters{margin-top:clamp(13px,2svh,26px)}
+#kinds{min-width:0;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+#kinds button:focus-visible{outline-offset:-3px}
+#collection select{min-width:0}
+#arc{margin:0 -4vw;touch-action:pan-y pinch-zoom;isolation:isolate}
+#arc .arcCard{transition:none;bottom:10%;height:71%;width:clamp(222px,min(23.4vw,36.4svh),486px);transform-origin:center bottom;box-shadow:0 11px 21px #4d222621}
+#arc.inMotion .arcCard:not([hidden]){will-change:transform,opacity}
+#arc .portrait{cursor:grab}
+#arc.tracking,#arc.tracking *{cursor:grabbing}
+#arc .portrait:before{animation:none}
+#arc .center .portrait:before{animation:spin 60s linear infinite}
+#arc .portrait img{transition:scale .55s var(--glide);transform-origin:50% 26%}
+#arc .portrait{bottom:max(18%,56px)}
+#arc .cardDesc{height:max(18%,56px)}
+#arc .cardDesc button:first-child{font-size:clamp(13px,min(1.03vw,2.14svh),19px);line-height:1.24}
+#arc .cardDesc b{margin-bottom:2px}
+#arc .circle{border:0;box-shadow:0 2px 8px #38160c1a}
+#arc .cardDesc .circle{color:var(--red)}
+#arc .cardDesc .circle svg{stroke-width:2}
+#allStep{flex:none;align-self:center;position:relative;z-index:12;gap:clamp(10px,1.25vw,20px);font-variant-numeric:tabular-nums}
+#allStep .circle{width:44px;height:44px;min-height:44px;box-shadow:0 3px 10px #38160c0e;border-color:#d9c9b8}
+#allStep .circle svg{width:18px;height:18px}
+#allStep .run{background:var(--red);color:#fff4da;border-color:#7c1121}
+#allStep .run svg{width:15px;height:15px}
+#arcReadout{display:flex;align-items:center;gap:12px;color:#736052;font-size:14px;letter-spacing:.02em}
+#arcReadout b{color:var(--red);font-size:16px}
+#arcReadout i{display:block;position:relative;width:clamp(76px,11vw,192px);height:3px;background:#eadfcd;border-radius:8px}
+#arcReadout i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8c1121,#ce9032);border-radius:inherit;transform-origin:left;transform:scaleX(var(--progress));transition:transform .46s var(--glide)}
+@media(hover:hover) and (pointer:fine){
+ #arc:not(.inMotion) .center .portrait:hover img{scale:1.035}
+ #allStep .circle:hover{background:#fff5dd;color:var(--red)}
+}
+@media(max-width:1120px){
+ #filters{align-items:center;flex-wrap:nowrap;gap:10px}
+ #filters>.row:last-child{flex:none}
+ #filters .chip,#filters select{font-size:14px}
+ #filters .chip{padding-inline:.85em}
+}
+@media(max-width:950px){#filters{flex-wrap:wrap;gap:5px}#kinds{max-width:100%}#arc .arcCard{width:min(32vw,37svh)}}
+@media(max-width:740px),(orientation:portrait) and (max-width:1100px){
+ #collection{padding-top:clamp(68px,8.5svh,94px);padding-bottom:12px;min-height:600px}
+ #collection .head h2{font-size:clamp(28px,min(8vw,5.6svh),58px);line-height:1.01}
+ #filters{margin-top:9px;gap:5px;flex-wrap:wrap}
+ #filters>.row:last-child{width:100%}
+ #filters .chip,#filters select{min-height:36px;padding-block:6px}
+ #arc{margin-inline:-5vw}
+ #arc .arcCard{width:min(65vw,32svh);height:74%;bottom:7%;border-radius:17px}
+ #arc .cardDesc{height:max(20%,54px)}
+ #arc .portrait{bottom:max(20%,54px)}
+ #arc .cardDesc button:first-child{font-size:clamp(13px,3.55vw,16px)}
+ #allStep{gap:clamp(7px,2.6vw,14px)}
+ #allStep .circle{width:41px;height:41px;min-height:41px}
+ #arcReadout{gap:8px}
+ #arcReadout i{width:clamp(58px,19vw,124px)}
+}
+@media(max-height:670px) and (min-width:741px){
+ #collection{padding-top:76px;padding-bottom:10px}
+ #collection .head h2{font-size:clamp(32px,6.8svh,43px)}
+ #filters{margin-top:8px}
+ #filters .chip,#filters select{font-size:14px;min-height:36px;padding-block:6px}
+}
+</style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -474,9 +538,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="lookRight"><div id="pieces"></div><div class="summary" id="styleTotal"></div></div>
 </section>
 <section id="muse" data-title="The Muse" class="night"><div id="wave" class="swipe"></div><div class="museTitle"><small>The Muse</small><h2>One endless<br><em>saree.</em></h2></div><div id="museStep" class="row"></div><div id="museInfo"></div></section>
-<section id="collection" data-title="All Sarees" class="pad"><div class="head"><div><small id="count">All sarees</small><h2>Find your <em>forever saree.</em></h2></div><div id="allStep" class="row"></div></div>
+<section id="collection" data-title="All Sarees" class="pad"><div class="head"><div><small id="count">All sarees</small><h2>Find your <em>forever saree.</em></h2></div></div>
 <div id="filters"><div id="kinds" class="row"></div><div class="row"><select aria-label="Colour" id="colour"></select><select aria-label="Price" id="price"></select></div></div>
-<div id="arc" class="swipe"></div></section>
+<div id="arc" class="swipe" role="region" aria-roledescription="carousel" aria-label="Sarees. Drag, swipe or use the left and right arrow keys."></div>
+<div id="allStep" class="row" role="group" aria-label="Browse sarees"></div></section>
 <section id="rack" data-title="The Rack" class="pad"><div class="rackTitle"><small>The Rack</small><h2>Every silk, <em>on the rail.</em></h2><p>Brush past the silks, or take one off the rail.</p></div><div id="rail" class="swipe"></div><div id="railControls" class="row"></div></section>
 <section id="reels" data-title="Reels" class="pad"><div class="head"><div><small>The Muse reels</small><h2>Silk, <em>in motion.</em></h2></div><div><p>Five drapes, from morning by the river to evenings in silk.</p><div class="row" id="reelStep"></div></div></div><div id="films" class="swipe"></div></section>
 <section id="bridal" class="night" data-title="Bridal"><div class="hall"></div><div class="bride"></div><div class="petals"></div>
@@ -563,7 +628,7 @@ function swipe(sel,move){
  let block=false;
  host.addEventListener('pointerdown',e=>{
   block=false;
-  if(gesture||!e.isPrimary||e.button!==0||e.target.closest('select,input,#kinds,#pieces'))return;
+  if(gesture||!e.isPrimary||e.button!==0||e.target.closest('select,input,#kinds,#pieces,#allStep'))return;
   const story=host===panel&&panel.matches('.story'),details=host===panel&&panel.matches('.detail');
   if(host===panel&&(!details&&!story||!e.target.closest('.detailBody,.storyBody')||e.target.closest('.inspect.zoomed')))return;
   const target=story?$('.storyBody'):details?$('.inspect'):sel==='.slideZone'?$('.slide:last-child .model'):sel==='#rail'?$('.rackTrack'):area;
@@ -581,6 +646,7 @@ function swipe(sel,move){
 function followDrag(){
  const g=gesture;if(!g)return;g.frame=0;
  if(!g.drag||reduced)return;
+ if(g.sel==='#arc'){if(arcCards.length>1)dragArc(g);return}
  const shift=g.cap*Math.tanh(g.dx*g.damp/g.cap);
  g.target.style.translate=shift+'px 0';
 }
@@ -609,6 +675,7 @@ function finishDrag(e){
  if(!reduced)g.host.style.setProperty('--settle',Math.round(445-Math.min(1,speed/1.3)*155)+'ms cubic-bezier(.2,.78,.22,1)');
  g.target.classList.remove('tracking');g.target.style.removeProperty('translate');
  const limit=speed>.34?15:Math.min(42,innerWidth*.085);
+ if(g.sel==='#arc'){releaseArc(g,dx,limit,speed,e?.type==='pointerup'&&g.target.isConnected);return}
  if(e?.type==='pointerup'&&Math.abs(dx)>=limit&&g.target.isConnected)g.move(dx>0?-1:1)
 }
 const observePointer={passive:true,capture:true};
@@ -666,7 +733,7 @@ let opener;
 function intro(){clearTimeout(opener);$('#intro').hidden=true;void $('#intro').offsetWidth;$('#intro').hidden=false;opener=setTimeout(()=>$('#intro').hidden=true,1370)}
 $('#skip').onclick=()=>$('#intro').hidden=true;actions.intro=()=>{scrollTo({top:0,behavior:'instant'});intro()};if(location.hash||reduced)$('#intro').hidden=true;else intro();
 function spin(id,ms,fn,max=Infinity){if(reduced)return;let n=0;let timer=setInterval(()=>{if(userStopped.has(id)||n>=max)return clearInterval(timer);if(!document.hidden&&!panel.open&&!gestures.has(id)&&!document.body.classList.contains('moving')&&$('#'+id).classList.contains('view')&&!$('#'+id).matches(':focus-within')){fn();n++}},ms)}
-let silkSequence=0;
+let silkSequence=0,lastSilkPress=-Infinity;
 const readyImages=new Map();
 function preparePortrait(key){
  if(readyImages.has(key))return readyImages.get(key);
@@ -678,11 +745,26 @@ function changeHero(i,auto=false){
  if(!auto)userStopped.add('home');
  const next=mod(i,8),zone=$('.slideZone');
  if(next===hero&&zone.childElementCount)return;
+ const now=performance.now(),rapid=!auto&&now-lastSilkPress<200;
+ if(!auto)lastSilkPress=now;
  const direction=i<hero?-1:1;
  hero=next;
  const seq=++silkSequence,p=products[hero];
  $('#silkInfo').innerHTML=info(p);$('#silkInfo').className='product';
  $$('#swatches .swatch').forEach(b=>b.setAttribute('aria-pressed',hero===+b.dataset.act.split('/')[1]));
+ // During quick successive selections, keep one painted portrait until the
+ // browser is ready to replace its pixels. Never queue up multiple curtains.
+ if(rapid&&zone.lastElementChild){
+  while(zone.childElementCount>1)zone.firstElementChild.remove();
+  const current=zone.lastElementChild,model=current.querySelector('.model');
+  current.classList.remove('incoming');current.querySelector('.fold')?.remove();
+  current.style.setProperty('--tint',p.tint);
+  current.style.setProperty('--blend',next?'luminosity':'normal');
+  model.getAnimations().forEach(anim=>anim.cancel());
+  model.alt=p.name;model.src=imageURL(p.key);
+  motion(model,[{opacity:.86,scale:'1.012'},{opacity:1,scale:'1'}],245);
+  return
+ }
  function render(){
   if(seq!==silkSequence)return;
   while(zone.childElementCount>1)zone.firstElementChild.remove();
@@ -730,7 +812,7 @@ actions.mood=i=>{if(+i===arch){if(arch===2)actions.filter('2');location.hash=moo
 $$('.arch').forEach((a,j)=>{a.onpointerenter=e=>{if(allowHover(e))setMood(j)};a.onfocus=()=>{if(!gesture&&a.matches(':focus-visible'))setMood(j)}});
 setMood(3,true);swipe('#arches',d=>setMood(arch+d));spin('moods',4400,()=>setMood(arch+1,true));
 function positions(sel,c,n,extra){
- const limit=sel==='.hanger'?(compact.matches?3:5):sel==='.arcCard'?(compact.matches?2:3):4;
+ const limit=sel==='.hanger'?(compact.matches?3:5):4;
  $$(sel).forEach((el,i)=>{
   const d=dist(i,c,n),a=Math.abs(d);
   if(a>limit){
@@ -788,10 +870,134 @@ function filterList(){
  $$('#price option').forEach((el,i)=>el.disabled=!exists(filterKind,c,i));
  filtered=products.filter(p=>matches(p,filterKind,c,b));if(filtered.length===42){const last=filtered.splice(38,1);filtered.push(...last)}cur=0;$('#count').textContent=filtered.length+' saree'+(filtered.length===1?'':'s');
  $('#arc').innerHTML=filtered.map((p,i)=>`<article class="arcCard" style="--tint:${p.tint}">${btn('open/'+p.id,p.name,img(p.key,'','loading="lazy" style="height:'+[150,130,178,156,140,170][Math.floor(p.id/8)]+'%;transform:scaleX('+(Math.floor(p.id/8)%2?-1:1)+')"'),'portrait')}${heart(p.id)}<div class="cardDesc">${btn('open/'+p.id,p.name,'<b>'+p.name+'</b>'+money(p.price),'')}${circle('add/'+p.id,'Add '+p.name,'plus')}</div></article>`).join('');
- $('#allStep').innerHTML=filtered.length>1?steps('saree'):'';moveArc(0);
+ resetArc();
  if($('#collection').classList.contains('view'))arrive($('#arc'))
 }
-function moveArc(d){cur=mod(cur+ +d,filtered.length);positions('.arcCard',cur,filtered.length,()=>({}))}
+// One fractional position drives every visible card, including during a drag.
+const arc=$('#arc'), arcControls=$('#allStep'), sectionAll=$('#collection');
+let arcCards=[],visibleCards=new Set(),position=0,destination=0,arcRAF=0,arcPitch=280;
+let playArc=!reduced,arcInView=false,arcTimer=0,wheelEnd=0,wheelSum=0,wheelLock=0;
+function arcLayout(){
+ if(!arcCards.length)return;
+ const width=arcCards[cur].offsetWidth;
+ if(width)arcPitch=width*1.1;
+ paintArc()
+}
+function paintArc(){
+ const n=arcCards.length;if(!n)return;
+ const radius=Math.min(7,Math.ceil(innerWidth/arcPitch/2)+1),shown=new Set();
+ const closest=Math.round(position);
+ for(let j=-radius;j<=radius;j++){
+  const i=mod(closest+j,n),el=arcCards[i];
+  if(shown.has(el))continue;
+  const d=mod(i-position+n/2,n)-n/2,a=Math.abs(d);
+  if(a>radius)continue;
+  shown.add(el);
+  if(el.hidden)el.hidden=false;
+  const lift=Math.min(a*a*4.1,26),angle=Math.max(-18,Math.min(18,d*5.5));
+  el.style.transform='translate3d('+(-50+d*110)+'%,'+lift+'%,0) rotate('+angle+'deg)';
+  el.style.opacity=n===1?'1':String(Math.min(1,Math.max(0,(n/2-a)*3),a>2.6?Math.max(.55,1-(a-2.6)*.3):1));
+  el.style.zIndex=String(10-Math.round(a));
+  const usable=(n===1||a<n/2-.1)&&a<=Math.max(1,innerWidth/arcPitch/2+.35);
+  if(el.inert===usable)el.inert=!usable
+ }
+ for(const el of visibleCards)if(!shown.has(el)){el.hidden=true;el.inert=true}
+ visibleCards=shown
+}
+function currentArc(){
+ const n=arcCards.length;
+ cur=mod(destination,n);
+ arc.querySelector('.center')?.classList.remove('center');
+ arcCards[cur].classList.add('center');
+ if(n>1){
+  $('#arcReadout b').textContent=String(cur+1).padStart(2,'0');
+  $('#arcReadout i').style.setProperty('--progress',(cur+1)/n);
+  $('#arcReadout').setAttribute('aria-label',(cur+1)+' of '+n+' · '+filtered[cur].name)
+ }
+}
+function stopArcMotion(){
+ cancelAnimationFrame(arcRAF);arcRAF=0;arc.classList.remove('inMotion')
+}
+function glideTo(target,duration){
+ stopArcMotion();destination=target;currentArc();
+ const initial=position,change=destination-initial;
+ function settle(){stopArcMotion();position=destination=cur;paintArc()}
+ if(reduced||Math.abs(change)<.001){settle();return}
+ const start=performance.now();
+ arc.classList.add('inMotion');
+ function frame(now){
+  const t=Math.max(0,(now-start)/duration);
+  if(t>=1)return settle();
+  position=initial+change*(1-(1-t)**3.3);paintArc();
+  arcRAF=requestAnimationFrame(frame)
+ }
+ arcRAF=requestAnimationFrame(frame)
+}
+function scheduleArc(){
+ clearTimeout(arcTimer);
+ if(!playArc||arcCards.length<2||!arcInView||document.hidden||panel.open)return;
+ arcTimer=setTimeout(()=>{
+  if(gestures.has('collection')||document.body.classList.contains('moving')||sectionAll.querySelector('select:focus-visible,#arc :focus-visible,#arc .circle:hover'))return scheduleArc();
+  moveArc(1,true)
+ },4200)
+}
+function renderPlayback(){
+ const b=arcControls.querySelector('.run');if(!b)return;
+ b.innerHTML=icon(playArc?'pause':'play');
+ b.setAttribute('aria-label',playArc?'Pause saree slideshow':'Play saree slideshow')
+}
+function resetArc(){
+ stopArcMotion();clearTimeout(wheelEnd);wheelSum=wheelLock=0;position=destination=0;
+ arcCards=$$('.arcCard');visibleCards.clear();
+ for(const el of arcCards){el.hidden=true;el.inert=true}
+ const n=arcCards.length;
+ arcControls.hidden=n<2;
+ arcControls.innerHTML=n<2?'':steps('saree','<span id="arcReadout" role="img"><b></b><i></i>'+String(n).padStart(2,'0')+'</span>')+btn('autoArc','Pause saree slideshow','','circle run');
+ if(n){currentArc();paintArc();arcLayout()}
+ renderPlayback();scheduleArc()
+}
+function moveArc(d,auto=false){
+ if(arcCards.length<2)return;
+ if(!+d){arcLayout();return}
+ glideTo(destination+Number(d),auto?820:510);scheduleArc()
+}
+actions.autoArc=()=>{playArc=!playArc;renderPlayback();if(playArc)moveArc(1,true);else scheduleArc()};
+function dragArc(g){
+ if(g.origin==null){g.origin=position;stopArcMotion();arc.classList.add('inMotion')}
+ position=g.origin-g.dx/arcPitch;paintArc()
+}
+function releaseArc(g,dx,limit,speed,accepted){
+ if(arcCards.length<2)return;
+ let target=destination;
+ if(accepted&&Math.abs(dx)>=limit){
+  const hops=Math.min(arcCards.length-1,Math.max(1,Math.round(Math.abs(dx)/arcPitch)));
+  target=(g.origin==null?destination:Math.round(g.origin))+(dx<0?hops:-hops)
+ }
+ glideTo(target,Math.max(265,465-Math.min(1,speed)*150));scheduleArc()
+}
+// A trackpad swipe or Shift + wheel moves the rail. Leave ordinary page scrolling alone.
+arc.addEventListener('wheel',e=>{
+ if(e.ctrlKey||arcCards.length<2||gesture||panel.open)return;
+ const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+ if(!horizontal&&!e.shiftKey)return;
+ const dx=(horizontal?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?arcPitch:1);
+ if(!dx)return;
+ e.preventDefault();clearTimeout(wheelEnd);
+ wheelEnd=setTimeout(()=>{wheelLock=wheelSum=0},145);
+ if(wheelLock===Math.sign(dx))return;
+ if(Math.sign(wheelSum)!==Math.sign(dx))wheelSum=0;
+ wheelSum+=dx;
+ if(Math.abs(wheelSum)>=22){wheelLock=Math.sign(dx);wheelSum=0;moveArc(wheelLock)}
+},{passive:false});
+new IntersectionObserver(([entry])=>{arcInView=entry.isIntersecting&&entry.intersectionRatio>=.42;scheduleArc()},{threshold:[0,.42]}).observe(arc);
+if('ResizeObserver' in window)new ResizeObserver(arcLayout).observe(arc);
+else addEventListener('resize',arcLayout);
+document.addEventListener('visibilitychange',scheduleArc);
+panel.addEventListener('close',scheduleArc);
+new MutationObserver(scheduleArc).observe(panel,{attributes:true,attributeFilter:['open']});
+sectionAll.addEventListener('pointerdown',scheduleArc,{passive:true});
+sectionAll.addEventListener('click',scheduleArc);
+
 actions.filter=k=>{filterKind=+k;if(!products.some(p=>matches(p,filterKind,+$('#colour').value,+$('#price').value)))$('#colour').value=$('#price').value=0;filterList()};
 actions.saree=moveArc;swipe('#arc',moveArc);filterList();
 const rackKinds=['All pieces','Silk','Checks','Brocade'],rackNames=['Kaveri','Vasantha','Mullai','Sundari','Ponni'];
@@ -851,7 +1057,7 @@ function weave(){
  const cloth=$('#cloth');while(cloth.children.length>n)cloth.firstChild.remove();if(n>cloth.children.length)cloth.insertAdjacentHTML('afterbegin',`<div class="clothPart" style="--tint:${tints[selected[n-1]]}"></div>`)
 }
 actions.thread=i=>{if(selected.length<3&&!selected.includes(+i)){selected.push(+i);weave()}};actions.undo=i=>{selected=selected.slice(0,+i);weave()};actions.reset=()=>{selected=[];weave()};actions.trio=()=>bundle(selected,'Loom trio');weave();
-addEventListener('keydown',e=>{if(e.target.matches('select,input')||!['ArrowRight','ArrowLeft'].includes(e.key))return;const d=e.key==='ArrowLeft'?-1:1;if(panel.open){if(panel.matches('.story,.detail')){e.preventDefault();browsePanel(d)}return}const fn=[actions.silk,d=>setMood(arch+d),actions.outfit,actions.portrait,moveArc,swing,actions.reel,d=>light(mod(bride+d,7))][active];if(fn){e.preventDefault();fn(d)}});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input')||!['ArrowRight','ArrowLeft'].includes(e.key))return;const d=e.key==='ArrowLeft'?-1:1;if(panel.open){if(panel.matches('.story,.detail')){e.preventDefault();browsePanel(d)}return}if(e.target.closest('#collection')){e.preventDefault();moveArc(d);if(e.target.closest('#arc'))arc.querySelector('.center .portrait')?.focus({preventScroll:true});return}const fn=[actions.silk,d=>setMood(arch+d),actions.outfit,actions.portrait,moveArc,swing,actions.reel,d=>light(mod(bride+d,7))][active];if(fn){e.preventDefault();fn(d)}});
 
 
 
